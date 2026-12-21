@@ -1,33 +1,21 @@
 "use strict";
 
 const el = id => document.getElementById(id);
-const search = el("search"), category = el("category"), statusSelect = el("status"), sort = el("sort");
+const search = el("search"), category = el("category"), sort = el("sort");
 const grid = el("grid"), detail = el("detail");
 const pageSize = 48;
-const availabilityUrl = "https://after-the-fall-1of1-vehicles.nice-loach-6359.chatgpt.site/api/availability";
 const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-let vehicles = [], byId = new Map(), filtered = [], page = 1;
-let sold = new Set(), availabilityKnown = false, availabilityStale = false, refreshing = false;
+let vehicles = [], filtered = [], page = 1;
 let inventoryReady = false;
-let active = null, sequence = [];
-
-async function fetchAvailability() {
-  const response = await fetch(availabilityUrl, { cache: "no-store", credentials: "omit" });
-  let payload;
-  try { payload = await response.json(); }
-  catch { throw new Error("The service returned an unexpected response."); }
-  if (!response.ok) throw new Error(payload.error || "The request could not be completed.");
-  return payload;
-}
+let featuredVehicle = null, active = null, sequence = [];
 
 async function loadInventory() {
-  const response = await fetch("./vehicles.json");
+  const response = await fetch("./vehicles.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("The vehicle collection could not be loaded.");
   vehicles = await response.json();
-  if (!Array.isArray(vehicles) || !vehicles.length) throw new Error("The vehicle collection could not be loaded.");
-  byId = new Map(vehicles.map(v => [v.id, v]));
+  if (!Array.isArray(vehicles)) throw new Error("The vehicle collection could not be loaded.");
   const categoryCounts = new Map();
   for (const vehicle of vehicles) {
     categoryCounts.set(vehicle.category, (categoryCounts.get(vehicle.category) || 0) + 1);
@@ -40,72 +28,28 @@ async function loadInventory() {
     category.appendChild(option);
   }
   el("total-models").textContent = vehicles.length;
-  el("featured").disabled = !byId.has("1016rwdevo");
+  el("available-label").textContent = vehicles.length === 1 ? "vehicle available" : "vehicles available";
+  featuredVehicle = vehicles.find(vehicle => vehicle.id === "1016rwdevo") || vehicles[0] || null;
+  if (featuredVehicle) {
+    el("featured-image").src = `./images/${featuredVehicle.id}.webp`;
+    el("featured-image").alt = `Studio render of the ${featuredVehicle.name}`;
+    el("featured-name").textContent = featuredVehicle.name;
+    el("featured").setAttribute("aria-label", `View ${featuredVehicle.name}`);
+    el("featured").hidden = false;
+    el("featured").disabled = false;
+  } else {
+    el("public-hero").classList.add("no-featured");
+    el("empty-title").textContent = "No vehicles currently available";
+    el("empty-description").textContent = "Check back for future additions to the collection.";
+  }
   inventoryReady = true;
   render();
 }
 
-function setBadge(element, id) {
-  element.classList.remove("available", "sold", "unknown");
-  if (!availabilityKnown) {
-    element.classList.add("unknown");
-    element.textContent = availabilityStale ? "Status unavailable" : "Checking status";
-  } else if (sold.has(id)) {
-    element.classList.add("sold");
-    element.textContent = "Sold";
-  } else {
-    element.classList.add("available");
-    element.textContent = "Available";
-  }
-}
-
-function updateCounts() {
-  const availableCount = availabilityKnown ? vehicles.length - sold.size : "—";
-  const soldCount = availabilityKnown ? sold.size : "—";
-  el("available-models").textContent = availableCount;
-  el("sold-models").textContent = soldCount;
-  setBadge(el("featured-status"), "1016rwdevo");
-  for (const option of statusSelect.options) if (option.value) option.disabled = !availabilityKnown;
-  if (!availabilityKnown) statusSelect.value = "";
-}
-
-async function refreshAvailability() {
-  if (refreshing || !inventoryReady) return;
-  refreshing = true;
-  try {
-    const payload = await fetchAvailability();
-    if (!Array.isArray(payload.sold) || payload.total !== vehicles.length) throw new Error("Availability data is incomplete.");
-    const next = new Set(payload.sold.filter(id => byId.has(id)));
-    const changed = !availabilityKnown || availabilityStale || next.size !== sold.size || [...next].some(id => !sold.has(id));
-    sold = next;
-    availabilityKnown = true;
-    availabilityStale = false;
-    el("availability-note").hidden = true;
-    updateCounts();
-    if (changed) { render(); updateModalStatus(); }
-  } catch {
-    availabilityStale = true;
-    el("availability-note").hidden = false;
-    el("availability-note").classList.add("stale");
-    el("availability-message").textContent = availabilityKnown
-      ? "Live availability could not be refreshed. The displayed statuses may be out of date."
-      : "Live availability is temporarily unavailable. Please check with staff before requesting a vehicle.";
-    el("retry-availability").hidden = false;
-    updateCounts();
-    render();
-    updateModalStatus();
-  } finally {
-    refreshing = false;
-  }
-}
-
 function results() {
   const tokens = normalize(search.value).split(/\s+/).filter(Boolean);
-  const status = statusSelect.value;
   const list = vehicles.filter(v => {
     if (category.value && v.category !== category.value) return false;
-    if (availabilityKnown && status === "sold" && !sold.has(v.id)) return false;
-    if (availabilityKnown && status === "available" && sold.has(v.id)) return false;
     return tokens.every(t => v.keywords.includes(t) || v.keywords.replace(/ /g, "").includes(t));
   });
   if (sort.value === "code") list.sort((a, b) => collator.compare(a.id, b.id));
@@ -117,7 +61,6 @@ function results() {
 function makeCard(v) {
   const card = document.createElement("article");
   card.className = "card";
-  card.classList.toggle("is-sold", availabilityKnown && sold.has(v.id));
   const open = document.createElement("button");
   open.type = "button";
   open.className = "card-main";
@@ -129,9 +72,7 @@ function makeCard(v) {
   img.alt = `${v.name} front three-quarter view`;
   img.loading = "lazy";
   img.width = 480; img.height = 300;
-  const badge = document.createElement("span"); badge.className = "status-pill";
-  setBadge(badge, v.id);
-  photo.append(img, badge);
+  photo.append(img);
   const body = document.createElement("span"); body.className = "card-body";
   const name = document.createElement("span"); name.className = "card-name"; name.textContent = v.name;
   const meta = document.createElement("span"); meta.className = "card-meta";
@@ -153,7 +94,7 @@ function render() {
   grid.hidden = current.length === 0;
   el("empty").hidden = current.length !== 0;
   el("result-text").textContent = filtered.length === 1 ? "Showing 1 vehicle" : filtered.length ? `Showing ${start+1}${current.length>1?`–${start+current.length}`:""} of ${filtered.length} vehicles` : "0 vehicles";
-  el("reset").hidden = !search.value && !category.value && !statusSelect.value && sort.value === "name";
+  el("reset").hidden = !search.value && !category.value && sort.value === "name";
   el("pager").hidden = pages <= 1;
   el("prev").disabled = page === 1;
   el("next").disabled = page === pages;
@@ -163,13 +104,11 @@ function render() {
 function rerender() { page = 1; render(); }
 search.addEventListener("input", rerender);
 category.addEventListener("change", rerender);
-statusSelect.addEventListener("change", rerender);
 sort.addEventListener("change", rerender);
-el("reset").addEventListener("click", () => { search.value=""; category.value=""; statusSelect.value=""; sort.value="name"; rerender(); search.focus(); });
+el("reset").addEventListener("click", () => { search.value=""; category.value=""; sort.value="name"; rerender(); search.focus(); });
 function goPage(delta) { page += delta; render(); el("browse").scrollIntoView({ behavior: "smooth" }); }
 el("prev").addEventListener("click", () => goPage(-1));
 el("next").addEventListener("click", () => goPage(1));
-el("retry-availability").addEventListener("click", refreshAvailability);
 
 function showAngle(view) {
   if (!active) return;
@@ -180,10 +119,6 @@ function showAngle(view) {
   el("rear").setAttribute("aria-pressed", String(view === "rear"));
   el("full-image").href = path;
 }
-function updateModalStatus() {
-  if (!active) return;
-  setBadge(el("detail-status"), active.id);
-}
 function setVehicle(v) {
   active = v;
   el("detail-title").textContent = v.name;
@@ -193,7 +128,7 @@ function setVehicle(v) {
   const index = sequence.findIndex(item => item.id === v.id);
   el("previous-vehicle").disabled = index <= 0;
   el("next-vehicle").disabled = index < 0 || index >= sequence.length - 1;
-  updateModalStatus(); showAngle("front");
+  showAngle("front");
 }
 function openVehicle(v, list) {
   if (!v) return;
@@ -206,7 +141,7 @@ function moveVehicle(delta) {
   const v = sequence[index + delta];
   if (v) setVehicle(v);
 }
-el("featured").addEventListener("click", () => openVehicle(byId.get("1016rwdevo"), vehicles.slice().sort((a,b) => collator.compare(a.name,b.name))));
+el("featured").addEventListener("click", () => openVehicle(featuredVehicle, vehicles.slice().sort((a,b) => collator.compare(a.name,b.name))));
 el("front").addEventListener("click", () => showAngle("front"));
 el("rear").addEventListener("click", () => showAngle("rear"));
 el("previous-vehicle").addEventListener("click", () => moveVehicle(-1));
@@ -232,14 +167,9 @@ el("copy").addEventListener("click", async () => {
 async function start() {
   try {
     await loadInventory();
-    updateCounts();
-    await refreshAvailability();
-    setInterval(() => { if (!document.hidden) refreshAvailability(); }, 30000);
-    window.addEventListener("focus", refreshAvailability);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshAvailability(); });
   } catch (error) {
     el("result-text").textContent = error.message || "The vehicle catalogue is unavailable.";
-    el("availability-note").hidden = true;
+    el("public-hero").classList.add("no-featured");
     grid.hidden = true;
   }
 }

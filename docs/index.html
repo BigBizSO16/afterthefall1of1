@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>1 of 1 Vehicles | After the Fall</title>
-  <meta name="description" content="Browse 453 exclusive After the Fall vehicles, with two views of every model and live availability.">
+  <meta name="description" content="Browse the available 1 of 1 vehicles in the After the Fall server, with two views of every model.">
   <meta property="og:title" content="After the Fall | 1 of 1 Vehicle Catalogue">
-  <meta property="og:description" content="Explore 453 vehicles and see which 1 of 1 models are currently available.">
+  <meta property="og:description" content="Explore the exclusive 1 of 1 vehicles currently available in the After the Fall server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bigbizso16.github.io/afterthefall1of1/">
   <meta property="og:image" content="https://bigbizso16.github.io/afterthefall1of1/social.jpg">
@@ -32,17 +32,14 @@
   <section class="hero" id="public-hero" aria-labelledby="main-title">
     <div class="hero-copy">
       <h1 id="main-title"><span>1 of 1</span><br>Vehicles</h1>
-      <p>Explore our exclusive collection. Check availability, view both angles and use the reference code to request your vehicle.</p>
+      <p>Explore the exclusive vehicles currently available. View both angles and use the reference code to request your vehicle.</p>
       <div class="hero-meta">
-        <div><strong id="total-models">453</strong> models</div>
-        <div><strong class="available-number" id="available-models">—</strong> available</div>
-        <div><strong class="sold-number" id="sold-models">—</strong> sold</div>
+        <div><strong class="available-number" id="total-models">—</strong><span id="available-label">vehicles available</span></div>
       </div>
     </div>
-    <button class="hero-photo" type="button" id="featured" aria-label="View Huracán EVO RWD 1016" disabled>
-      <img src="./images/1016rwdevo.webp" alt="Studio render of the Huracán EVO RWD 1016" width="960" height="600">
-      <span class="status-pill featured-status unknown" id="featured-status">Checking status</span>
-      <span class="hero-label"><b>Huracán EVO RWD 1016</b><span>View vehicle</span></span>
+    <button class="hero-photo" type="button" id="featured" disabled hidden>
+      <img id="featured-image" alt="" width="960" height="600">
+      <span class="hero-label"><b id="featured-name"></b><span>View vehicle</span></span>
     </button>
   </section>
 
@@ -58,23 +55,21 @@
           </div>
         </div>
         <div class="control"><label for="category">Game class</label><select id="category"><option value="">All classes</option></select></div>
-        <div class="control"><label for="status">Availability</label><select id="status"><option value="">All statuses</option><option value="available" disabled>Available</option><option value="sold" disabled>Sold</option></select></div>
         <div class="control"><label for="sort">Sort by</label><select id="sort"><option value="name">Name (A–Z)</option><option value="code">Reference code</option><option value="category">Game class</option></select></div>
       </div>
-      <div id="availability-note" class="availability-note" role="status"><span id="availability-message">Checking live availability…</span><button type="button" class="text-button" id="retry-availability" hidden>Retry</button></div>
       <div class="results"><span id="result-text" role="status" aria-live="polite">Loading vehicles…</span><button class="text-button" id="reset" type="button" hidden>Clear filters</button></div>
     </section>
     <div id="grid" class="grid" aria-label="Vehicle gallery"></div>
-    <div id="empty" class="empty" hidden><h3>No vehicles found</h3><p>Try a different name, reference code, class or availability.</p></div>
+    <div id="empty" class="empty" hidden><h3 id="empty-title">No vehicles found</h3><p id="empty-description">Try a different name, reference code or class.</p></div>
     <nav class="pager" id="pager" aria-label="Gallery pages" hidden><button type="button" id="prev">Previous</button><span class="page-number" id="page-text"></span><button type="button" id="next">Next</button></nav>
   </div>
 </main>
 <footer>
-  <div class="shell"><p>Availability is managed by the After the Fall team. Use the vehicle reference code when making a request. Studio preview paint, materials and configuration may vary in-game.</p><a class="foot-brand" href="https://after-the-fall-1of1-vehicles.nice-loach-6359.chatgpt.site/admin" id="staff-link">Staff access</a></div>
+  <div class="shell"><p>Use the vehicle reference code when contacting the After the Fall team. Studio preview paint, materials and configuration may vary in-game.</p></div>
 </footer>
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="modal-top">
-    <div><h2 id="detail-title"></h2><div class="modal-sub"><span id="detail-class"></span><span class="status-pill unknown" id="detail-status">Checking status</span></div></div>
+    <div><h2 id="detail-title"></h2><div class="modal-sub"><span id="detail-class"></span></div></div>
     <button class="icon-button" id="close" type="button" aria-label="Close vehicle details">×</button>
   </div>
   <div class="photo-frame">

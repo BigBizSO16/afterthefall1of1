@@ -30,6 +30,7 @@
   .topbar-link { color: var(--subtle); font-size: 14px; white-space: nowrap; }
   .topbar-link:hover { color: var(--text); }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .85fr); gap: 38px; align-items: stretch; padding: 34px 0 37px; border-bottom: 1px solid var(--line); }
+  .hero.no-featured { grid-template-columns: 1fr; }
   .hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 9px 0; }
   .hero h1 { font-size: clamp(43px, 6.2vw, 83px); line-height: .99; margin: 0 0 18px; text-transform: uppercase; font-weight: 810; font-stretch: condensed; letter-spacing: -.07em; }
   .hero h1 span { color: var(--accent); }
@@ -41,7 +42,6 @@
   .hero-photo img { display: block; width: 100%; height: 100%; min-height: 250px; max-height: 330px; object-fit: cover; object-position: center 54%; }
   .hero-photo .hero-label { display: flex; justify-content: space-between; gap: 12px; align-items: flex-end; position: absolute; left: 0; right: 0; bottom: 0; padding: 39px 18px 15px; background: linear-gradient(transparent, rgba(19,20,19,.76)); font-size: 13px; }
   .hero-label b { font-size: 16px; }
-  .hero-label .arrow { color: #f8eae6; font-size: 22px; line-height: 1; }
   .browse { padding: 28px 0 24px; }
   .browse-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
   .browse h2 { font-size: 24px; font-weight: 730; letter-spacing: -.035em; margin: 0; }
@@ -84,7 +84,6 @@
   footer { border-top: 1px solid var(--line); color: var(--muted); background: #1b1d19; padding: 23px 0; }
   footer .shell { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; font-size: 12px; }
   footer p { max-width: 690px; margin: 0; line-height: 1.55; }
-  .foot-brand { font-weight: 690; color: var(--subtle); white-space: nowrap; }
   dialog { padding: 0; border: 1px solid #57594e; color: var(--text); background: #22241f; border-radius: 10px; max-height: calc(100dvh - 40px); width: min(980px, calc(100% - 32px)); max-width: 100%; overflow: auto; box-shadow: 0 23px 70px #090a08b3; }
   dialog::backdrop { background: rgba(8,10,8,.79); }
   .modal-top { padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line); }
@@ -160,62 +159,21 @@
   .brand img { width: 70px; height: 68px; object-fit: contain; border: 0; border-radius: 0; }
   .hero-meta div { font-size: 14px; }
   .available-number { color: #9ad6a3 !important; }
-  .sold-number { color: #e79079 !important; }
   .hero-label > span { font-size: 14px; color: #eeeae2; }
-  .controls { grid-template-columns: minmax(220px, 1.8fr) minmax(155px, .9fr) minmax(150px, .8fr) minmax(155px, .85fr); }
   .control label { font-size: 14px; }
   select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #b6b3aa 50%), linear-gradient(135deg, #b6b3aa 50%, transparent 50%); background-position: calc(100% - 17px) 20px, calc(100% - 12px) 20px; background-size: 5px 5px; background-repeat: no-repeat; }
-  .availability-note { margin-top: 12px; border: 1px solid #4a4e40; background: #252820; color: #c9c8be; border-radius: 6px; padding: 10px 13px; display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 14px; }
-  .availability-note.stale { border-color: #765148; background: #322720; color: #f0b6a4; }
   .results { font-size: 14px; }
   .card { position: relative; }
   .card-main { appearance: none; background: none; border: 0; width: 100%; padding: 0; text-align: left; color: var(--text); flex: 1; display: flex; flex-direction: column; }
   .card-main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
   .card-photo { display: block; position: relative; width: 100%; }
-  .card-photo .status-pill { position: absolute; top: 9px; left: 9px; }
-  .status-pill { display: inline-flex; align-items: center; white-space: nowrap; gap: 6px; border: 1px solid transparent; padding: 4px 8px; border-radius: 4px; line-height: 1.2; font-size: 13px; font-weight: 720; color: #fff; }
-  .status-pill.available { background: #193d2b; border-color: #4d9168; color: #d3f5da; }
-  .status-pill.sold { background: #542b25; border-color: #c27663; color: #ffe0d7; }
-  .status-pill.unknown { background: #33362e; border-color: #676b5d; color: #eeeee4; }
-  .featured-status { position: absolute; top: 12px; left: 13px; }
-  .card.is-sold .card-image { filter: saturate(.72) brightness(.91); }
   .card-code, .card-class { font-size: 12px; }
   .card-body { flex: 1; }
-  .admin-toggle { border: 1px solid #815345; color: #ffc4b3; background: #392b25; border-radius: 5px; padding: 9px 12px; font-size: 14px; font-weight: 690; min-height: 40px; }
-  .admin-toggle:hover:not(:disabled) { background: #64382b; border-color: var(--accent); color: #fff; }
-  .admin-toggle.restore { border-color: #4f8262; background: #273c2c; color: #d3f4d9; }
-  .admin-toggle.restore:hover:not(:disabled) { background: #36583e; border-color: #94c59d; }
-  .card > .admin-toggle { margin: 0 12px 12px; }
-  .detail-admin { display: grid; gap: 6px; }
-  .detail-admin span { color: var(--subtle); font-size: 12px; }
-  .staff-panel { padding: 28px 0; border-bottom: 1px solid var(--line); }
-  .staff-heading { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }
-  .staff-heading h1 { font-size: clamp(29px, 5vw, 44px); line-height: 1.12; letter-spacing: -.045em; margin: 0 0 9px; }
-  .staff-heading p { color: var(--subtle); margin: 0; }
-  .staff-heading .modal-action { white-space: nowrap; font-size: 14px; }
-  .staff-gate { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; align-items: center; }
-  .staff-gate:empty { display: none; }
-  .staff-signin { display: inline-flex; background: #a74b36; color: #fff; border: 1px solid #d27359; border-radius: 5px; font-weight: 700; padding: 10px 15px; }
-  .staff-signin:hover { background: #bb5940; }
-  .staff-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; align-items: center; gap: 14px; margin-top: 22px; }
-  .staff-summary > div { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 14px 16px; display: grid; gap: 3px; }
-  .staff-summary strong { font-size: 30px; line-height: 1; font-weight: 760; }
-  .staff-summary span { font-size: 14px; color: var(--subtle); }
-  .staff-summary .modal-action { text-align: center; font-size: 14px; }
   .modal-sub { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .modal-sub .status-pill { font-size: 12px; }
   .image-nav button { width: auto; height: auto; min-height: 36px; border-radius: 5px; font-size: 13px; font-weight: 620; padding: 8px 10px; }
-  .toast { position: fixed; right: 24px; bottom: 24px; z-index: 30; padding: 12px 16px; border: 1px solid #659e73; border-radius: 6px; background: #1c3726; color: #e1f5e3; box-shadow: 0 3px 20px #0005; font-size: 14px; max-width: min(480px,calc(100vw - 48px)); }
-  .toast.error { border-color: #cd7965; background: #4e2d25; color: #fee0d3; }
-  .staff-mode .topbar-link { color: #e9d8ce; }
-  @media (max-width: 1050px) {
-    .controls { grid-template-columns: minmax(200px,1.3fr) minmax(145px,.8fr) minmax(145px,.8fr); }
-    .control:last-child { grid-column: 1/-1; max-width: 260px; }
-  }
   @media (max-width: 820px) {
     .controls { grid-template-columns: 1fr 1fr; }
     .control:first-child { grid-column: 1/-1; }
-    .control:last-child { grid-column: 1/-1; max-width: none; }
     .hero-meta { gap: 8px 15px; }
   }
   @media (max-width: 580px) {
@@ -224,14 +182,5 @@
     .hero-meta div { font-size: 13px; }
     .hero-meta strong { font-size: 20px; }
     .card-code, .card-class { font-size: 11px; }
-    .card-photo .status-pill { top: 6px; left: 6px; padding: 3px 6px; font-size: 11px; }
-    .staff-heading { flex-direction: column; }
-    .staff-summary { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
-    .staff-summary > div { padding: 12px 8px; }
-    .staff-summary strong { font-size: 24px; }
-    .staff-summary span { font-size: 12px; }
-    .staff-summary .modal-action { grid-column: 1/-1; justify-self: end; }
-    .card > .admin-toggle { margin: 0 8px 8px; padding: 7px 8px; font-size: 12px; }
     .image-nav button { font-size: 12px; padding: 6px 7px; min-height: 32px; }
-    .toast { right: 12px; bottom: 12px; max-width: calc(100vw - 24px); }
   }
