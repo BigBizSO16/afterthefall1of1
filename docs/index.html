@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>1 of 1 Vehicles | After the Fall</title>
+  <meta name="description" content="Browse 453 exclusive After the Fall vehicles, with two views of every model and live availability.">
+  <meta property="og:title" content="After the Fall | 1 of 1 Vehicle Catalogue">
+  <meta property="og:description" content="Explore 453 vehicles and see which 1 of 1 models are currently available.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bigbizso16.github.io/afterthefall1of1/">
+  <meta property="og:image" content="https://bigbizso16.github.io/afterthefall1of1/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="stylesheet" href="./catalogue.css">
+  <script src="./catalogue.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell">
+    <a class="brand" href="./" aria-label="After the Fall vehicle catalogue">
+      <img src="./logo.png" alt="After the Fall server logo" width="68" height="65">
+      <div class="brand-text"><strong>After the Fall</strong><span>Vehicle catalogue</span></div>
+    </a>
+    <a class="topbar-link" id="topbar-link" href="#browse">Browse vehicles</a>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" id="public-hero" aria-labelledby="main-title">
+    <div class="hero-copy">
+      <h1 id="main-title"><span>1 of 1</span><br>Vehicles</h1>
+      <p>Explore our exclusive collection. Check availability, view both angles and use the reference code to request your vehicle.</p>
+      <div class="hero-meta">
+        <div><strong id="total-models">453</strong> models</div>
+        <div><strong class="available-number" id="available-models">—</strong> available</div>
+        <div><strong class="sold-number" id="sold-models">—</strong> sold</div>
+      </div>
+    </div>
+    <button class="hero-photo" type="button" id="featured" aria-label="View Huracán EVO RWD 1016" disabled>
+      <img src="./images/1016rwdevo.webp" alt="Studio render of the Huracán EVO RWD 1016" width="960" height="600">
+      <span class="status-pill featured-status unknown" id="featured-status">Checking status</span>
+      <span class="hero-label"><b>Huracán EVO RWD 1016</b><span>View vehicle</span></span>
+    </button>
+  </section>
+
+  <div id="catalogue-content">
+    <section id="browse" class="browse" aria-labelledby="browse-title">
+      <div class="browse-heading"><h2 id="browse-title">Browse the collection</h2></div>
+      <div class="controls">
+        <div class="control">
+          <label for="search">Search vehicles</label>
+          <div class="search-box">
+            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Name or reference code" autocomplete="off">
+          </div>
+        </div>
+        <div class="control"><label for="category">Game class</label><select id="category"><option value="">All classes</option></select></div>
+        <div class="control"><label for="status">Availability</label><select id="status"><option value="">All statuses</option><option value="available" disabled>Available</option><option value="sold" disabled>Sold</option></select></div>
+        <div class="control"><label for="sort">Sort by</label><select id="sort"><option value="name">Name (A–Z)</option><option value="code">Reference code</option><option value="category">Game class</option></select></div>
+      </div>
+      <div id="availability-note" class="availability-note" role="status"><span id="availability-message">Checking live availability…</span><button type="button" class="text-button" id="retry-availability" hidden>Retry</button></div>
+      <div class="results"><span id="result-text" role="status" aria-live="polite">Loading vehicles…</span><button class="text-button" id="reset" type="button" hidden>Clear filters</button></div>
+    </section>
+    <div id="grid" class="grid" aria-label="Vehicle gallery"></div>
+    <div id="empty" class="empty" hidden><h3>No vehicles found</h3><p>Try a different name, reference code, class or availability.</p></div>
+    <nav class="pager" id="pager" aria-label="Gallery pages" hidden><button type="button" id="prev">Previous</button><span class="page-number" id="page-text"></span><button type="button" id="next">Next</button></nav>
+  </div>
+</main>
+<footer>
+  <div class="shell"><p>Availability is managed by the After the Fall team. Use the vehicle reference code when making a request. Studio preview paint, materials and configuration may vary in-game.</p><a class="foot-brand" href="https://after-the-fall-1of1-vehicles.nice-loach-6359.chatgpt.site/admin" id="staff-link">Staff access</a></div>
+</footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="modal-top">
+    <div><h2 id="detail-title"></h2><div class="modal-sub"><span id="detail-class"></span><span class="status-pill unknown" id="detail-status">Checking status</span></div></div>
+    <button class="icon-button" id="close" type="button" aria-label="Close vehicle details">×</button>
+  </div>
+  <div class="photo-frame">
+    <img class="modal-image" id="detail-image" alt="" width="960" height="600">
+    <div class="image-nav"><button type="button" id="previous-vehicle" aria-label="Previous vehicle">Previous</button><button type="button" id="next-vehicle" aria-label="Next vehicle">Next</button></div>
+  </div>
+  <div class="modal-bottom">
+    <div class="angles" role="group" aria-label="Image view"><button class="angle-button" id="front" type="button" aria-pressed="true">Front</button><button class="angle-button" id="rear" type="button" aria-pressed="false">Rear</button><a class="modal-action" id="full-image" target="_blank" rel="noopener">Open image</a></div>
+    <div class="reference"><label>Vehicle reference / spawn code</label><div class="reference-row"><code id="detail-code"></code><button class="modal-action" id="copy" type="button">Copy code</button></div><span id="copy-message" class="copy-message" role="status"></span></div>
+  </div>
+</dialog>
+</body>
+</html>
