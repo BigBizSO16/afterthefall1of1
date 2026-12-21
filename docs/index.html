@@ -15,8 +15,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./logo.png">
-  <link rel="stylesheet" href="./catalogue.css">
-  <script src="./catalogue.js" defer></script>
+  <link rel="stylesheet" href="./catalogue-v3.css">
+  <script src="./catalogue-v3.js" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -57,7 +57,8 @@
         <div class="control"><label for="category">Game class</label><select id="category"><option value="">All classes</option></select></div>
         <div class="control"><label for="sort">Sort by</label><select id="sort"><option value="name">Name (A–Z)</option><option value="code">Reference code</option><option value="category">Game class</option></select></div>
       </div>
-      <div class="results"><span id="result-text" role="status" aria-live="polite">Loading vehicles…</span><button class="text-button" id="reset" type="button" hidden>Clear filters</button></div>
+      <div class="results"><span id="result-text" role="status" aria-live="polite" data-loading>Loading vehicles…</span><a class="text-button" id="reload-catalogue" href="./?reload=3" hidden>Reload catalogue</a><button class="text-button" id="reset" type="button" hidden>Clear filters</button></div>
+      <noscript><p>Enable JavaScript to view the vehicle gallery.</p></noscript>
     </section>
     <div id="grid" class="grid" aria-label="Vehicle gallery"></div>
     <div id="empty" class="empty" hidden><h3 id="empty-title">No vehicles found</h3><p id="empty-description">Try a different name, reference code or class.</p></div>
@@ -81,5 +82,14 @@
     <div class="reference"><label>Vehicle reference / spawn code</label><div class="reference-row"><code id="detail-code"></code><button class="modal-action" id="copy" type="button">Copy code</button></div><span id="copy-message" class="copy-message" role="status"></span></div>
   </div>
 </dialog>
+<script>
+  window.setTimeout(() => {
+    const message = document.getElementById("result-text");
+    if (message.hasAttribute("data-loading")) {
+      message.textContent = "The catalogue is taking longer than expected to load.";
+      document.getElementById("reload-catalogue").hidden = false;
+    }
+  }, 12000);
+</script>
 </body>
 </html>
